@@ -24,7 +24,7 @@
         <appender-ref ref="processTaskStepInOperationAuditAppender"/>
         <includeCallerData>true</includeCallerData>
     </appender>
-    <logger name="processTaskStepInOperationAudit" level="DEBUG" additivity="false">
+    <logger name="processTaskStepInOperationAudit" additivity="false">
         <appender-ref ref="processTaskStepInOperationAuditAsyncAppender"/>
     </logger>
 
@@ -57,7 +57,7 @@
         <appender-ref ref="MethodTimingAspectAppender"/>
         <includeCallerData>true</includeCallerData>
     </appender>
-    <logger name="neatlogic.module.process.aop.MethodTimingAspect" level="ERROR" additivity="false">
+    <logger name="neatlogic.module.process.aop.MethodTimingAspect" additivity="false">
         <appender-ref ref="MethodTimingAspectAsyncAppender"/>
     </logger>
 </included>
