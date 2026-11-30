@@ -1,0 +1,12 @@
+{
+  "content": [
+    {
+      "type": "增加功能",
+      "detail": [
+        {
+          "msg": "1.channel_user表增加主键"
+        }
+      ]
+    }
+  ]
+}
