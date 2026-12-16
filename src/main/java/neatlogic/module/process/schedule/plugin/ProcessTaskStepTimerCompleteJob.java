@@ -83,9 +83,7 @@ public class ProcessTaskStepTimerCompleteJob extends JobBase {
         ).withBeginTime(beginTime)
                 .withIntervalInSeconds(5)
                 .withRepeatCount(0);
-        Date nextFireTime = schedulerManager.loadJob(jobObjectBuilder.build(), triggerType);
-        processTaskStepTimerVo.setTriggerTime(nextFireTime);
-        processTaskMapper.updateProcessTaskStepTimerTriggerTimeById(processTaskStepTimerVo);
+        schedulerManager.loadJob(jobObjectBuilder.build(), triggerType);
     }
 
     @Override

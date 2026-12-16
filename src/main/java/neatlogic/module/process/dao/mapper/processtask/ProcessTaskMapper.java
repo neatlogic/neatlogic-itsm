@@ -542,7 +542,7 @@ public interface ProcessTaskMapper extends IProcessTaskCrossoverMapper {
 
     int updateProcessTaskStepAutomaticRequestTriggerTimeById(ProcessTaskStepAutomaticRequestVo processTaskStepAutomaticRequestVo);
 
-    int updateProcessTaskStepTimerTriggerTimeById(ProcessTaskStepTimerVo processTaskStepTimerVo);
+//    int updateProcessTaskStepTimerTriggerTimeById(ProcessTaskStepTimerVo processTaskStepTimerVo);
 
     int updateProcessTaskStepStatusByStepId(ProcessTaskStepVo processTaskStepVo);
 
