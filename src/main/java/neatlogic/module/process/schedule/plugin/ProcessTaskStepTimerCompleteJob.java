@@ -67,7 +67,8 @@ public class ProcessTaskStepTimerCompleteJob extends JobBase {
     public void reloadJob(JobObject jobObject, JobLoadTriggerType triggerType) {
         Long id = Long.valueOf(jobObject.getJobName());
         ProcessTaskStepTimerVo processTaskStepTimerVo = processTaskMapper.getProcessTaskStepTimerByProcessTaskStepId(id);
-        if (processTaskStepTimerVo == null) {
+        // 定时器记录不存在或执行时间为空时不加载作业，避免历史异常数据导致工单步骤提前流转
+        if (processTaskStepTimerVo == null || processTaskStepTimerVo.getTriggerTime() == null) {
             return;
         }
         Date beginTime = processTaskStepTimerVo.getTriggerTime();
@@ -111,12 +112,14 @@ public class ProcessTaskStepTimerCompleteJob extends JobBase {
         }
         ProcessTaskStepVo processTaskStepVo = processTaskMapper.getProcessTaskStepBaseInfoById(processTaskStepTimerVo.getProcessTaskStepId());
         if (processTaskStepVo == null) {
-            processTaskMapper.deleteProcessTaskStepAutomaticRequestById(id);
+            // 工单步骤不存在时，清理对应的定时器记录
+            processTaskMapper.deleteProcessTaskStepTimerByProcessTaskStepId(id);
             schedulerManager.unloadJob(jobObject);
             return;
         }
         if (!Objects.equals(processTaskStepVo.getIsActive(), 1)) {
-            processTaskMapper.deleteProcessTaskStepAutomaticRequestById(id);
+            // 工单步骤未激活时，清理对应的定时器记录，避免服务重启后重复加载
+            processTaskMapper.deleteProcessTaskStepTimerByProcessTaskStepId(id);
             schedulerManager.unloadJob(jobObject);
             return;
         }
