@@ -3989,12 +3989,12 @@
         WHERE `id` = #{id}
     </update>
 
-    <update id="updateProcessTaskStepTimerTriggerTimeById"
+    <!--<update id="updateProcessTaskStepTimerTriggerTimeById"
             parameterType="neatlogic.framework.process.dto.ProcessTaskStepTimerVo">
         UPDATE `processtask_step_timer`
         SET `trigger_time` = #{triggerTime}
         where `processtask_step_id` = #{processTaskStepId}
-    </update>
+    </update>-->
 
     <update id="updateProcessTaskStepStatusByStepId" parameterType="neatlogic.framework.process.dto.ProcessTaskStepVo">
         UPDATE
