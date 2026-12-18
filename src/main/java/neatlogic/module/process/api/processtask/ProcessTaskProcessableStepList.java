@@ -65,15 +65,6 @@ public class ProcessTaskProcessableStepList extends PrivateApiComponentBase {
 		JSONObject resultObj = new JSONObject();
 		resultObj.put("processTaskStatus", processTaskVo.getStatus());
 		resultObj.put("status", "ok");
-//		if (Objects.equals(processTaskVo.getStatus(), ProcessTaskStatus.DRAFT.getValue())) {
-//			resultObj.put("status", "running");
-//			return resultObj;
-//		}
-//		int count = processTaskMapper.getProcessTaskStepInOperationCountByProcessTaskId(processTaskId);
-//		if (count > 0) {
-//			resultObj.put("status", "running");
-//			return resultObj;
-//		}
 
 		List<ProcessTaskStepInOperationVo> processTaskStepInOperationList = processTaskService.getProcessTaskStepInOperationListByProcessTaskId(processTaskId);
 		if (CollectionUtils.isNotEmpty(processTaskStepInOperationList)) {
@@ -85,27 +76,6 @@ public class ProcessTaskProcessableStepList extends PrivateApiComponentBase {
 				}
 			}
 		}
-
-//		List<ProcessTaskStepInOperationVo> processTaskStepInOperationList = processTaskMapper.getProcessTaskStepInOperationListByProcessTaskId(processTaskId);
-//		System.out.println("processTaskStepInOperationList = " + JSONObject.toJSONString(processTaskStepInOperationList));
-//		if (CollectionUtils.isNotEmpty(processTaskStepInOperationList)) {
-//			// 如果后台有正在异步处理中的步骤，则返回status=running，前端等待一定时间后再次请求
-//			for (ProcessTaskStepInOperationVo processTaskStepInOperationVo : processTaskStepInOperationList) {
-//				Date expireTime = processTaskStepInOperationVo.getExpireTime();
-//				if (expireTime == null) {
-//					resultObj.put("status", "running");
-//					return resultObj;
-//				} else {
-//					long after = expireTime.getTime() - System.currentTimeMillis();
-//					if (after > 0) {
-//						resultObj.put("status", "running");
-//						return resultObj;
-//					} else {
-//						processTaskMapper.deleteProcessTaskStepInOperationById(processTaskStepInOperationVo.getId());
-//					}
-//				}
-//			}
-//		}
 
 		List<ProcessTaskStepVo> processableStepList = processTaskService.getProcessableStepList(processTaskVo, jsonObj.getString("action"));
 		resultObj.put("tbodyList", processableStepList);

@@ -1951,11 +1951,11 @@
         WHERE a.`processtask_id` = #{processTaskId}
     </select>
 
-    <select id="getProcessTaskStepInOperationCountByProcessTaskId" parameterType="java.lang.Long" resultType="int">
+    <!--<select id="getProcessTaskStepInOperationCountByProcessTaskId" parameterType="java.lang.Long" resultType="int">
         SELECT COUNT(1)
         FROM `processtask_step_in_operation`
         WHERE `processtask_id` = #{value}
-    </select>
+    </select>-->
 
     <select id="getProcessTaskStepInOperationListByProcessTaskId" parameterType="java.lang.Long"
             resultType="neatlogic.framework.process.dto.ProcessTaskStepInOperationVo">
@@ -1970,7 +1970,7 @@
         WHERE `processtask_id` = #{value}
     </select>
 
-    <select id="getProcessTaskStepInOperationById" parameterType="java.lang.Long"
+    <!--<select id="getProcessTaskStepInOperationById" parameterType="java.lang.Long"
             resultType="neatlogic.framework.process.dto.ProcessTaskStepInOperationVo">
         SELECT `id`,
                `processtask_id`      AS processTaskId,
@@ -1981,7 +1981,7 @@
                `server_id`           AS serverId
         FROM `processtask_step_in_operation`
         WHERE `id` = #{value}
-    </select>
+    </select>-->
 
     <select id="getProcessTaskCountByChannelTypeUuidAndStartTime"
             parameterType="neatlogic.framework.process.dto.ProcessTaskVo" resultType="int">
@@ -4239,18 +4239,16 @@
     </delete>
 
     <delete id="deleteProcessTaskStepInOperationById" parameterType="java.lang.Long">
-        DELETE
-        FROM `processtask_step_in_operation`
+        DELETE FROM `processtask_step_in_operation`
         WHERE `id` = #{id}
     </delete>
 
     <delete id="deleteProcessTaskStepInOperationByProcessTaskId" parameterType="java.lang.Long">
-        DELETE
-        FROM `processtask_step_in_operation`
+        DELETE FROM `processtask_step_in_operation`
         WHERE `processtask_id` = #{value}
     </delete>
 
-    <delete id="deleteProcessTaskStepInOperationByProcessTaskIdAndProcessTaskStepIdAndOperationType">
+    <!--<delete id="deleteProcessTaskStepInOperationByProcessTaskIdAndProcessTaskStepIdAndOperationType">
         DELETE
         FROM `processtask_step_in_operation`
         WHERE `processtask_id` = #{processTaskId}
@@ -4258,11 +4256,10 @@
         <if test="operationType != null and operationType != ''">
             AND `operation_type` = #{operationType}
         </if>
-    </delete>
+    </delete>-->
 
     <delete id="deleteProcessTaskStepInOperationByServerId" parameterType="java.lang.Long">
-        DELETE
-        FROM `processtask_step_in_operation`
+        DELETE FROM `processtask_step_in_operation`
         WHERE `server_id` = #{value}
     </delete>
 

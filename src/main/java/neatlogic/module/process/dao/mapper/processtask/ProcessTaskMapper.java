@@ -270,11 +270,11 @@ public interface ProcessTaskMapper extends IProcessTaskCrossoverMapper {
 
     List<ProcessTagVo> getProcessTaskTagListByProcessTaskId(@Param("processTaskId") Long processTaskId);
 
-    int getProcessTaskStepInOperationCountByProcessTaskId(Long processTaskId);
+//    int getProcessTaskStepInOperationCountByProcessTaskId(Long processTaskId);
 
     List<ProcessTaskStepInOperationVo> getProcessTaskStepInOperationListByProcessTaskId(Long processTaskId);
 
-    ProcessTaskStepInOperationVo getProcessTaskStepInOperationById(Long id);
+//    ProcessTaskStepInOperationVo getProcessTaskStepInOperationById(Long id);
 
     int getProcessTaskCountByChannelTypeUuidAndStartTime(ProcessTaskVo processTaskVo);
 
@@ -605,11 +605,11 @@ public interface ProcessTaskMapper extends IProcessTaskCrossoverMapper {
 
     int deleteProcessTaskStepInOperationByProcessTaskId(Long processTaskId);
 
-    int deleteProcessTaskStepInOperationByProcessTaskIdAndProcessTaskStepIdAndOperationType(
-            @Param("processTaskId") Long processTaskId,
-            @Param("processTaskStepId") Long processTaskStepId,
-            @Param("operationType") String operationType
-    );
+//    int deleteProcessTaskStepInOperationByProcessTaskIdAndProcessTaskStepIdAndOperationType(
+//            @Param("processTaskId") Long processTaskId,
+//            @Param("processTaskStepId") Long processTaskStepId,
+//            @Param("operationType") String operationType
+//    );
 
     int deleteProcessTaskStepInOperationByServerId(Long serverId);
 
