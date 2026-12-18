@@ -3627,23 +3627,6 @@ public class ProcessTaskServiceImpl implements ProcessTaskService, IProcessTaskC
                     list.add(processTaskStepInOperationVo);
                 }
             }
-//            if (CollectionUtils.isNotEmpty(list)) {
-//                String value = ConfigManager.getConfig(ItsmTenantConfig.PROCESSTASK_STEP_IN_OPERATION_AUDIT_ENABLED);//
-//                if (Objects.equals(value, "1")) {
-//                    String serverUuid = null;
-//                    String hostName = null;
-//                    try {
-//                        Map<String, String> map = schemaMapper.getServerUuidAndHostName();
-//                        serverUuid = map.get("serverUuid");
-//                        hostName = map.get("hostName");
-//                    } catch (Exception e) {
-//                        logger.error(e.getMessage(), e);
-//                    } finally {
-//                        Logger specifyLogger = LoggerFactory.getLogger("processTaskStepInOperationAudit");
-//                        specifyLogger.error("select processTaskId = {}, count = {}, serverUuid = {}, hostName = {}, list = {}", processTaskId, list.size(), serverUuid, hostName, JSON.toJSONString(list, SerializerFeature.WriteDateUseDateFormat));
-//                    }
-//                }
-//            }
         }
         return processTaskStepInOperationList;
     }
@@ -3651,57 +3634,13 @@ public class ProcessTaskServiceImpl implements ProcessTaskService, IProcessTaskC
     @Override
     @Transactional
     public void saveProcessTaskStepInOperation(ProcessTaskStepInOperationVo processTaskStepInOperationVo) {
-        String serverUuid = null;
-        String hostName = null;
-        int count = -1;
-        Long id = processTaskStepInOperationVo.getId();
-//        String value = ConfigManager.getConfig(ItsmTenantConfig.PROCESSTASK_STEP_IN_OPERATION_AUDIT_ENABLED);
-//        if (Objects.equals(value, "1")) {
-//            try {
-//                Map<String, String> map = schemaMapper.getServerUuidAndHostName();
-//                serverUuid = map.get("serverUuid");
-//                hostName = map.get("hostName");
-//            } catch (Exception e) {
-//                logger.error(e.getMessage(), e);
-//            }
-//        }
-        try {
-            count = processTaskMapper.insertProcessTaskStepInOperation(processTaskStepInOperationVo);
-        } finally {
-//            if (Objects.equals(value, "1")) {
-//                Logger specifyLogger = LoggerFactory.getLogger("processTaskStepInOperationAudit");
-//                specifyLogger.error("insert id = {}, count = {}, serverUuid = {}, hostName = {}, vo = {}", id, count, serverUuid, hostName, JSON.toJSONString(processTaskStepInOperationVo, SerializerFeature.WriteDateUseDateFormat));
-//            }
-        }
+        processTaskMapper.insertProcessTaskStepInOperation(processTaskStepInOperationVo);
     }
 
     @Override
     @Transactional
     public int deleteProcessTaskStepInOperationById(Long id) {
-//        String serverUuid = null;
-//        String hostName = null;
-        ProcessTaskStepInOperationVo processTaskStepInOperationVo = null;
-        int count = -1;
-//        String value = ConfigManager.getConfig(ItsmTenantConfig.PROCESSTASK_STEP_IN_OPERATION_AUDIT_ENABLED);
-//        if (Objects.equals(value, "1")) {
-//            try {
-//                Map<String, String> map = schemaMapper.getServerUuidAndHostName();
-//                serverUuid = map.get("serverUuid");
-//                hostName = map.get("hostName");
-//            } catch (Exception e) {
-//                logger.error(e.getMessage(), e);
-//            }
-//        }
-        try {
-//            processTaskStepInOperationVo = processTaskMapper.getProcessTaskStepInOperationById(id);
-            count = processTaskMapper.deleteProcessTaskStepInOperationById(id);
-            return count;
-        } finally {
-//            if (Objects.equals(value, "1")) {
-//                Logger specifyLogger = LoggerFactory.getLogger("processTaskStepInOperationAudit");
-//                specifyLogger.error("delete id = {}, count = {}, serverUuid = {}, hostName = {}, idIsExists = {}", id, count, serverUuid, hostName, processTaskStepInOperationVo != null);
-//            }
-        }
+        return processTaskMapper.deleteProcessTaskStepInOperationById(id);
     }
 
     @Override
