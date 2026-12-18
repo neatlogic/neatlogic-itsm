@@ -3618,17 +3618,7 @@ public class ProcessTaskServiceImpl implements ProcessTaskService, IProcessTaskC
 
     @Override
     public List<ProcessTaskStepInOperationVo> getProcessTaskStepInOperationListByProcessTaskId(Long processTaskId) {
-        List<ProcessTaskStepInOperationVo> processTaskStepInOperationList = processTaskMapper.getProcessTaskStepInOperationListByProcessTaskId(processTaskId);
-        if (CollectionUtils.isNotEmpty(processTaskStepInOperationList)) {
-            List<ProcessTaskStepInOperationVo> list = new ArrayList<>();
-            for (ProcessTaskStepInOperationVo processTaskStepInOperationVo : processTaskStepInOperationList) {
-                Date expireTime = processTaskStepInOperationVo.getExpireTime();
-                if (expireTime == null || expireTime.getTime() - System.currentTimeMillis() < 0) {
-                    list.add(processTaskStepInOperationVo);
-                }
-            }
-        }
-        return processTaskStepInOperationList;
+        return processTaskMapper.getProcessTaskStepInOperationListByProcessTaskId(processTaskId);
     }
 
     @Override
