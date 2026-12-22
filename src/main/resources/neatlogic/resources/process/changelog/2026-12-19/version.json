@@ -1,0 +1,12 @@
+{
+  "content": [
+    {
+      "type": "修复缺陷",
+      "detail": [
+        {
+          "msg": "删除在Oceanbase中执行报错的SQL相关代码。"
+        }
+      ]
+    }
+  ]
+}
