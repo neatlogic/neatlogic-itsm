@@ -15,20 +15,13 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
 package neatlogic.module.process.notify.handler.param;
 
-import neatlogic.framework.dto.MailServerVo;
-import neatlogic.framework.dto.UrlInfoVo;
+import com.alibaba.fastjson.JSONObject;
 import neatlogic.framework.notify.core.INotifyTriggerType;
-import neatlogic.framework.notify.core.NotifyHandlerType;
 import neatlogic.framework.process.dto.ProcessTaskStepVo;
 import neatlogic.framework.process.notify.constvalue.ProcessTaskStepNotifyParam;
 import neatlogic.framework.process.notify.core.ProcessTaskNotifyParamHandlerBase;
-import neatlogic.framework.util.HtmlUtil;
-import com.alibaba.fastjson.JSONObject;
 import org.apache.commons.collections4.MapUtils;
-import org.apache.commons.lang3.StringUtils;
 import org.springframework.stereotype.Component;
-
-import java.util.List;
 
 /**
  * @author linbq
@@ -47,24 +40,25 @@ public class ReasonParamHandler extends ProcessTaskNotifyParamHandlerBase {
         JSONObject paramObj = processTaskStepVo.getParamObj();
         if (MapUtils.isNotEmpty(paramObj)) {
             String content = paramObj.getString("content");
-            if (StringUtils.isNotBlank(content)) {
-                content = content.replace("<p>", "");
-                content = content.replace("</p>", "");
-                content = content.replace("<br>", "");
-                List<UrlInfoVo> urlInfoVoList = HtmlUtil.getUrlInfoList(content, "<img src=\"", "\"");
-                String homeUrl = "";
-                String config = notifyConfigMapper.getConfigByType(NotifyHandlerType.EMAIL.getValue());
-                if (StringUtils.isNotBlank(config)) {
-                    MailServerVo mailServerVo = JSONObject.parseObject(config, MailServerVo.class);
-                    if (mailServerVo != null) {
-                        homeUrl = mailServerVo.getHomeUrl();
-                        if (StringUtils.isBlank(homeUrl)) {
-                            homeUrl = "";
-                        }
-                    }
-                }
-                content = HtmlUtil.urlReplace(content, urlInfoVoList, homeUrl);
-            }
+            content = processContent(content);
+//            if (StringUtils.isNotBlank(content)) {
+//                content = content.replace("<p>", "");
+//                content = content.replace("</p>", "");
+//                content = content.replace("<br>", "");
+//                List<UrlInfoVo> urlInfoVoList = HtmlUtil.getUrlInfoList(content, "<img src=\"", "\"");
+//                String homeUrl = "";
+//                String config = notifyConfigMapper.getConfigByType(NotifyHandlerType.EMAIL.getValue());
+//                if (StringUtils.isNotBlank(config)) {
+//                    MailServerVo mailServerVo = JSONObject.parseObject(config, MailServerVo.class);
+//                    if (mailServerVo != null) {
+//                        homeUrl = mailServerVo.getHomeUrl();
+//                        if (StringUtils.isBlank(homeUrl)) {
+//                            homeUrl = "";
+//                        }
+//                    }
+//                }
+//                content = HtmlUtil.urlReplace(content, urlInfoVoList, homeUrl);
+//            }
             return content;
         }
         return null;

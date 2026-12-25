@@ -22,13 +22,12 @@ import neatlogic.framework.dao.mapper.UserMapper;
 import neatlogic.framework.dto.*;
 import neatlogic.framework.notify.core.INotifyTriggerType;
 import neatlogic.framework.notify.core.NotifyHandlerType;
-import neatlogic.module.process.dao.mapper.processtask.ProcessTaskMapper;
-import neatlogic.module.process.dao.mapper.SelectContentByHashMapper;
 import neatlogic.framework.process.dto.ProcessTaskStepContentVo;
 import neatlogic.framework.process.dto.ProcessTaskStepVo;
 import neatlogic.framework.process.notify.constvalue.ProcessTaskNotifyParam;
 import neatlogic.framework.process.notify.core.ProcessTaskNotifyParamHandlerBase;
-import neatlogic.framework.util.HtmlUtil;
+import neatlogic.module.process.dao.mapper.SelectContentByHashMapper;
+import neatlogic.module.process.dao.mapper.processtask.ProcessTaskMapper;
 import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.stereotype.Component;
@@ -91,8 +90,9 @@ public class ApprovalCommentListParamHandler extends ProcessTaskNotifyParamHandl
                         content = content.substring(0, content.length() - 4);
                     }
                     if (StringUtils.isNotBlank(content)) {
-                        List<UrlInfoVo> urlInfoVoList = HtmlUtil.getUrlInfoList(content, "<img src=\"", "\"");
-                        content = HtmlUtil.urlReplace(content, urlInfoVoList, homeUrl);
+//                        List<UrlInfoVo> urlInfoVoList = HtmlUtil.getUrlInfoList(content, "<img src=\"", "\"");
+//                        content = HtmlUtil.urlReplace(content, urlInfoVoList, homeUrl);
+                        content = processContent(content);
                         StringBuilder commentStringBuilder = new StringBuilder();
                         commentStringBuilder.append("<p>");
                         commentStringBuilder.append(content);
